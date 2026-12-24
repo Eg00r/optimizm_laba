@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using Godot;
 using MainNameSpace;
 
@@ -21,7 +22,11 @@ public partial class AnswerTabel : VBoxContainer {
 
 	enum SolveState {
 		Vspomog,
-		Osnov
+		Holost,
+		FunckCoafReCount,
+		Osnov,
+
+		Nesovmesm
 	}
 
 	SolveState solveState = SolveState.Vspomog;
@@ -121,13 +126,18 @@ public partial class AnswerTabel : VBoxContainer {
 			vspomog.tabl[i, inputTables.colPerm - 1] = inputTables.drobsTabl[i, 16].toDrob();
 		}
 
+		for(int i = 0; i < inputTables.colPerm; i++){
+			vspomog.func[i] = inputTables.func[i].toDrob();
+		}
+		vspomog.func[ vspomog.func.Length - 1 ] =0;
+
 		SimpTabel.InitVspomogLastLine(vspomog);
 
 		tabels.Add(vspomog);
 		TableShow(vspomog);
 	}
 
-	private bool TableShow(SimpTabel tbl) {
+	private bool TableShow(SimpTabel tbl, uint[] stolbsToDell = null) {
 		counterUI.Text = tbl.step.ToString();
 
 		anserGrid.Columns = (int)tbl.colPerm + 1;
@@ -138,12 +148,23 @@ public partial class AnswerTabel : VBoxContainer {
 			}
 		}
 
-		for (uint i = 0; i < tbl.colOgr; i++) {
-			for (uint j = 0; j < tbl.colPerm; j++) {
+
+		for (uint i = 0, tabl_i = 0; i < tbl.colOgr; i++, tabl_i++) {
+			for (uint j = 0, tabl_j = 0, ind_del = 0; j < tbl.colPerm; j++) {
 				drobTablesUI[i, j].VisibleAll = true;
 
-				drobTablesUI[i, j].Set(tbl.tabl[i, j]);
+				GD.PrintRaw("( " + tabl_i, " ", tabl_j, ") ");
+				
+				if (stolbsToDell != null && ind_del < stolbsToDell.Length && j == stolbsToDell[ind_del]) {
+					ind_del++;
+					drobTablesUI[i, j].Set(tbl.tabl[i, j], tabl_i, tabl_j);
+				}
+				else {
+					drobTablesUI[i, j].Set(tbl.tabl[i, j], tabl_i, tabl_j++);
+				}
 			}
+
+			GD.Print();
 		}
 
 		(uint strk, uint stlb)[] oprs = SimpTabel.SimplOporns(tbl);
@@ -177,33 +198,154 @@ public partial class AnswerTabel : VBoxContainer {
 	}
 
 	public void CellSelected(uint i, uint j) {
-		SimpTabel sledTabel = SimpTabel.SimplStep(tabels[(int)currentTabl], i, j);
-		currentTabl++;
-		tabels.Add(sledTabel);
-		if (solveState == SolveState.Vspomog) {
-			if (TableShow(sledTabel)) {
-				solveState = SolveState.Osnov;
+		switch (solveState) {
+			case SolveState.Vspomog:
+				VspomogSolver(i, j);
+				break;
 
-				if (sledTabel.tabl[sledTabel.colOgr - 1, sledTabel.colPerm - 1] < 0) {
-					status.Text = $"Статус: Исходная система несовместна";
-					return;
-				}
-				else if (sledTabel.tabl[sledTabel.colOgr - 1, sledTabel.colPerm - 1] == 0) {
-					status.Text = $"Статус: Вспомогательная решена";
-				}
+			case SolveState.Holost:
+				HolostSolver(i, j);
+				break;
 
-				for (uint _i = 0; _i < 17; _i++) {
-					for (uint _j = 0; _j < 17; _j++)
-						drobTablesUI[_i, _j].IsOpor = true;
-				}
-			}
-			else {
-				status.Text = $"Статус: решение вспомогательной задачи. Шаг {sledTabel.step}";
-			}
-		}
-		else {
-			status.Text = $"Статус: решение основной задачи. Шаг 0";
+			case SolveState.FunckCoafReCount:
+				FuncCoofReCountSolver(i, j);
+				break;
+
+			case SolveState.Osnov:
+				GD.Print("asasa");
+				break;
 
 		}
 	}
+
+
+	private void VspomogSolver(uint i, uint j) {
+		SimpTabel sledTabel = SimpTabel.SimplStep(tabels[(int)currentTabl], i, j);
+		SimpTabel sledDelled = null;
+		uint[] stolbsToDell = SimpTabel.DelVspomogPerem(sledTabel, ref sledDelled);
+
+
+		bool dontHaveOpors = false;
+		if (stolbsToDell == null) {
+			tabels.Add(sledTabel);
+			dontHaveOpors = TableShow(sledTabel);
+		}
+		else {
+			tabels.Add(sledDelled);
+			dontHaveOpors = TableShow(sledDelled);
+		}
+		currentTabl++;
+
+
+		SimpTabel curTabelObj = tabels[(int)currentTabl];
+
+		bool haveDopPerm = CheckDopPerm();
+
+		Drob P = sledTabel.tabl[sledTabel.colOgr - 1, sledTabel.colPerm - 1];
+
+		if (dontHaveOpors && P < 0) {
+			solveState = SolveState.Nesovmesm;
+			status.Text = $"Статус: Cистема не совместна.";
+			return;
+		}
+		else if (dontHaveOpors && P == 0 && haveDopPerm) {
+			solveState = SolveState.Holost;
+			status.Text = $"Статус: Вспомогательная решена. Выполнение холостых шагов.";
+			HolostColorizer();
+			return;
+		}
+
+		else if (dontHaveOpors && P == 0) {
+			solveState = SolveState.FunckCoafReCount;
+			status.Text = $"Статус: Вспомогательная решена";
+			ColorizeAll();
+			return;
+		}
+
+
+		status.Text = $"Статус: решение вспомогательной задачи. Шаг {sledTabel.step}.";
+	}
+
+	private bool CheckDopPerm() {
+		bool haveDopPerm = false;
+		SimpTabel curTabelObj = tabels[(int)currentTabl];
+		for (int baz_i = 0; baz_i < curTabelObj.bazPerm.Length; baz_i++) {
+			if (curTabelObj.bazPerm[baz_i] >= curTabelObj.vspomogPermFrom) {
+				haveDopPerm = true;
+			}
+		}
+
+		return haveDopPerm;
+
+	}
+
+	private void HolostSolver(uint i, uint j) {
+		// Если ни чего не покрасили
+		if (!HolostColorizer()) {
+			if (CheckDopPerm()) {
+				solveState = SolveState.Nesovmesm;
+				status.Text = $"Статус: Исходная система имеет лишние уавнения.";
+				return;
+			}
+			else {
+				solveState = SolveState.FunckCoafReCount;
+				status.Text = $"Статус: Вспомогательные переменные удалены переход к основной задаче.";
+				ColorizeAll();
+				return;
+			}
+		}
+
+		SimpTabel curTabelObj = tabels[(int)currentTabl];
+		status.Text = $"Статус: холостые шаги. Шаг {curTabelObj.step}.";
+		TableShow( tabels[(int)currentTabl] );
+	}
+
+	private bool HolostColorizer() {
+		SimpTabel curTabelObj = tabels[(int)currentTabl];
+		bool colorizedSomthing = false;
+
+		for (int baz_i = 0; baz_i < curTabelObj.bazPerm.Length; baz_i++) {
+			if (curTabelObj.bazPerm[baz_i] >= curTabelObj.vspomogPermFrom) {
+
+				for (int free_j = 0; free_j < curTabelObj.freePerm.Length; free_j++) {
+					if (curTabelObj.freePerm[free_j] < curTabelObj.vspomogPermFrom && curTabelObj.tabl[baz_i, free_j] != 0) {
+
+						drobTablesUI[baz_i, free_j].IsOpor = true;
+						colorizedSomthing = true;
+					}
+				}
+
+			}
+		}
+
+		return colorizedSomthing;
+	}
+
+	private void FuncCoofReCountSolver(uint i, uint j){
+		// call VspomogToOsnov () ;
+
+		SimpTabel curTabelObj = tabels[(int)currentTabl];
+		SimpTabel next = SimpTabel.VspomogToOsnov(curTabelObj);
+
+		tabels.Add(curTabelObj);
+		currentTabl++;
+
+		solveState = SolveState.Osnov;
+		status.Text = "Статус: Коафиценты P`i перещитанны.";
+		TableShow( next );
+		ColorizeAll();
+	}
+
+	private void OsnovSolver(uint i, uint j){
+
+	}
+
+	private void ColorizeAll() {
+		for (uint _i = 0; _i < 17; _i++) {
+			for (uint _j = 0; _j < 17; _j++)
+				drobTablesUI[_i, _j].IsOpor = true;
+		}
+	}
 }
+
+

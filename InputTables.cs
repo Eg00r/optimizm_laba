@@ -1,3 +1,4 @@
+using System.Xml;
 using Godot;
 
 namespace MainNameSpace {
@@ -73,7 +74,6 @@ namespace MainNameSpace {
 		// Called every frame. 'delta' is the elapsed time since the previous frame.
 		public override void _Process(double delta) {
 			//GD.Print("Hello from C# to Godot :)");
-
 		}
 
 		public void CountOgrValueChanged(float newColOgr) {

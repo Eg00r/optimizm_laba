@@ -9,6 +9,8 @@ border_color = Color(0.75492954, 0.8642353, 2.3102762e-06, 1)
 border_blend = true
 
 [resource]
+GridContainer/constants/h_separation = 2
+GridContainer/constants/v_separation = 2
 LineEdit/constants/minimum_character_width = 3
 MenuBar/constants/h_separation = 10
 MenuBar/constants/outline_size = 0

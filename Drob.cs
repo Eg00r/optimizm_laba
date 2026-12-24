@@ -423,4 +423,42 @@ public class Drob {
 
         return tmp_l.top > tmp_r.top;
     }
+
+    public static bool operator <=(Drob l, Drob r) {
+        if (l.Down == r.Down)
+            return l.top <= r.top;
+
+        Drob tmp_l = new Drob(l);
+        Drob tmp_r = new Drob(r);
+
+        tmp_l.top *= r.down;
+        tmp_l.down *= r.down;
+
+        tmp_r.top *= l.down;
+        tmp_r.down *= l.down;
+
+        tmp_l.NormZnak();
+        tmp_r.NormZnak();
+
+        return tmp_l.top <= tmp_r.top;
+    }
+
+    public static bool operator >=(Drob l, Drob r) {
+        if (l.Down == r.Down)
+            return l.top >= r.top;
+
+        Drob tmp_l = new Drob(l);
+        Drob tmp_r = new Drob(r);
+
+        tmp_l.top *= r.down;
+        tmp_l.down *= r.down;
+
+        tmp_r.top *= l.down;
+        tmp_r.down *= l.down;
+
+        tmp_l.NormZnak();
+        tmp_r.NormZnak();
+
+        return tmp_l.top >= tmp_r.top;
+    }
 }

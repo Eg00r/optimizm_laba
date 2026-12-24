@@ -27,6 +27,7 @@ size_flags_vertical = 4
 
 [node name="Top" type="Label" parent="HBox" unique_id=1387289523]
 layout_mode = 2
+text = "222"
 horizontal_alignment = 1
 
 [node name="Line" type="Panel" parent="HBox" unique_id=1076319460]
@@ -37,6 +38,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_rq1li")
 
 [node name="Down" type="Label" parent="HBox" unique_id=1731273500]
 layout_mode = 2
+text = "22"
 horizontal_alignment = 1
 
 [connection signal="gui_input" from="." to="." method="OnGuiInput"]

@@ -92,7 +92,7 @@ public partial class DrobUi : HBoxContainer {
 			else {
 				ChaendState.Visible = !value;
 			}
-
+			
 		}
 	}
 

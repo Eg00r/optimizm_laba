@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 
 class SimpTabel {
@@ -9,43 +10,73 @@ class SimpTabel {
     public uint[] bazPerm;
     public uint step = 0;
 
-    public uint colPerm;
-    public uint colOgr;
+    public uint colPerm;  //n
+    public uint colOgr;   //m
+
+    public uint vspomogPermFrom= 1024;
 
     public Drob[] func;
 
-    public SimpTabel(uint colPerm, uint colOgr) {
+    public Drob GetPi(uint ind) {
+        return tabl[colOgr - 1, ind];
+    }
+
+
+    public void SetPi(uint ind, Drob val){
+        tabl[colOgr - 1, ind] = val;
+    }
+
+
+    public void AddPi(uint ind, Drob val){
+        tabl[colOgr - 1, ind] += val;
+    }
+
+    public SimpTabel(uint colPerm, uint colOgr, bool onlyTable = false) {
         this.colOgr = colOgr;
         this.colPerm = colPerm;
-
-        freePerm = new uint[colPerm];
-        for (uint i = 1; i <= colPerm; i++) {
-            freePerm[i - 1] = i;
-        }
-
-        bazPerm = new uint[colOgr];
-        for (uint i = 1; i <= colOgr; i++) {
-            bazPerm[i - 1] = i + colPerm - 1;
-        }
-
+        this.vspomogPermFrom = colPerm ;
         tabl = new Drob[colOgr, colPerm];
-        func = new Drob[colPerm];
+
+        if (!onlyTable) {
+            freePerm = new uint[colPerm];
+            for (uint i = 1; i < colPerm; i++) {
+                freePerm[i - 1] = i;
+            }
+
+            bazPerm = new uint[colOgr];
+            for (uint i = 1; i < colOgr; i++) {
+                bazPerm[i - 1] = i + colPerm - 1;
+            }
+
+            func = new Drob[colPerm];
+        }
     }
 
     public SimpTabel(SimpTabel tabl) {
         this.freePerm = tabl.freePerm.ToArray();
         this.bazPerm = tabl.bazPerm.ToArray();
-        this.func = tabl.func.ToArray();
+        this.func = tabl.func;
         this.step = tabl.step + 1;
 
         this.colOgr = tabl.colOgr;
         this.colPerm = tabl.colPerm;
+
+        this.vspomogPermFrom = tabl.vspomogPermFrom;
 
         this.tabl = new Drob[colOgr, colPerm];
         for (int i = 0; i < tabl.colOgr; i++) {
             for (int j = 0; j < tabl.colPerm; j++) {
                 this.tabl[i, j] = new Drob(tabl.tabl[i, j]);
             }
+        }
+    }
+
+    public Drob this[uint i, uint j] {
+        set {
+            tabl[i, j] = value;
+        }
+        get {
+            return tabl[i, j];
         }
     }
 
@@ -132,9 +163,61 @@ class SimpTabel {
     public static SimpTabel VspomogToOsnov(SimpTabel tbl) {
         SimpTabel ret = new SimpTabel(tbl);
 
+        for(uint j = 0; j < ret.freePerm.Length; j++){
+            Drob coaf = ret.func [ ret.freePerm[j] ];
+            ret.SetPi(j, coaf);
+        }
+
+        for(uint j = 0; j < ret.colPerm; j++){
+            for(uint i = 0 ; i < ret.colOgr-1; i++){
+                Drob coaf = - ret.func [ ret.bazPerm[i] ];
+                ret.AddPi(j, 
+                    ret[i, j] * coaf
+                );
+            }
+        }
+
+        return ret;
+    }
+
+    public static uint[] DelVspomogPerem(SimpTabel tbl, ref SimpTabel newTbl) {
+        uint colToDell = 0;
+        for (uint j = 0; j < tbl.colPerm; j++) {
+            if (tbl.freePerm[j] >= tbl.vspomogPermFrom){ //tbl.colPerm) {
+                colToDell++;
+            }
+        }
+        if (colToDell == 0) {
+            return null;
+        }
+
+        newTbl = new SimpTabel(tbl.colPerm - colToDell, tbl.colOgr, true);
+        newTbl.step = tbl.step+1;
+        newTbl.func = tbl.func;
+        newTbl.bazPerm = tbl.bazPerm.ToArray();
+        newTbl.freePerm = new uint[ newTbl.colPerm ];
+        newTbl.vspomogPermFrom = tbl.vspomogPermFrom;
+
+        uint[] indStlb = new uint[colToDell];
+        for (uint j = 0, bell = 0, stay=0; j < tbl.colPerm; j++) {
+            if (tbl.freePerm[j] >= tbl.vspomogPermFrom){ // tbl.colPerm) {
+                indStlb[bell++] = j;
+            }else{
+                newTbl.freePerm[stay++] =  tbl.freePerm[j]; 
+            }
+        }
+
+        for (uint i = 0, i_new = 0; i < tbl.colOgr; i++, i_new++) {
+            for (uint j = 0, j_new = 0; j < tbl.colPerm; j++) {
+                if ( tbl.freePerm[j] >= tbl.vspomogPermFrom && j != tbl.colPerm-1 ){//tbl.colPerm) {
+                    continue;
+                }
+                newTbl[i_new, j_new++] = tbl[i, j];
+            }
+        }
 
 
-        return null;
+        return indStlb;
     }
 
 }

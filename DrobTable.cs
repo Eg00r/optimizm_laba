@@ -58,9 +58,11 @@ public partial class DrobTable : PanelContainer {
 		line = GetNode<Panel>("HBox/Line");
 	}
 
-	public void Set(Drob d) {
+	public void Set(Drob d, uint i, uint j) {
 		top.Text = d.Top.ToString();
 		down.Text = d.Down.ToString();
+		this.i = i;
+		this.j = j;
 
 		if (d.Down == 1) {
 			this._drobUIStatus = DrobUIStatus.Line;
@@ -84,8 +86,18 @@ public partial class DrobTable : PanelContainer {
 
 		if (ev_mouse.ButtonIndex == MouseButton.Left && ev_mouse.IsReleased()) {
 			GD.Print($"нажали {i},{j}");
-			if (IsOpor)
+			if (IsOpor) {
 				mother.CellSelected(i, j);
+/*
+				for (int i = 0; i < 16; i++) {
+					for (int j = 0; j < 17; j++) {
+						string vis = drobsTabl[i, j].Visible ? "T" : "F";
+						GD.PrintRaw($"( {i} {j} {vis} ) ");
+					}
+					GD.Print();
+				}
+*/
+			}
 		}
 	}
 }
