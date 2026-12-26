@@ -1,4 +1,6 @@
 using System;
+using System.IO;
+using System.Runtime.ExceptionServices;
 using System.Text.Json;
 using Godot;
 using MainNameSpace;
@@ -6,6 +8,13 @@ using MainNameSpace;
 public partial class MenuBarFile : PopupMenu {
 	FileDialog dialog;
 	InputTables inputTables;
+
+	OptionButton taskType;
+	SpinBox countPermLineEdit;
+	SpinBox countOgrLineEdit;
+	OptionButton bazisOptionButton;
+	OptionButton solverType;
+
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready() {
@@ -22,6 +31,13 @@ public partial class MenuBarFile : PopupMenu {
 
 	private void InitAtEndOfFrame() {
 		inputTables = GetTree().CurrentScene.GetNode<InputTables>("%InputTables");
+
+		taskType = GetTree().CurrentScene.GetNode<OptionButton>("%TaskType");
+		countPermLineEdit = GetTree().CurrentScene.GetNode<SpinBox>("%CountPermLineEdit");
+		countOgrLineEdit = GetTree().CurrentScene.GetNode<SpinBox>("%CountOgrLineEdit");
+		bazisOptionButton = GetTree().CurrentScene.GetNode<OptionButton>("%BazisOptionButton");
+		solverType = GetTree().CurrentScene.GetNode<OptionButton>("%SolverType");
+
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -45,49 +61,99 @@ public partial class MenuBarFile : PopupMenu {
 	public void FileSelected(String filePath) {
 		switch (dialog.FileMode) {
 			case FileDialog.FileModeEnum.OpenFile:
+				LoadFile(filePath);
 				break;
 
 			case FileDialog.FileModeEnum.SaveFile:
-				TaskSaveContaner saveCont = new TaskSaveContaner(inputTables);
-				var options = new JsonSerializerOptions {
-					IncludeFields = true,
-					WriteIndented = true // для красивого отступа
-				};
-				string tmp = JsonSerializer.Serialize(saveCont, options);
-				GD.Print(tmp);
-
+				SaveFile(filePath);
 				break;
 		}
 	}
-}
 
-class TaskSaveContaner {
-	public uint colPerm = 1;
-	public uint colOgr = 1;
-	public int taskType = 1;
+	/*
+	colOgr colPerm
+	func1 func2 ... func[colperm]
+	tabl1_1 tabl_2 .. tabl1_[colPrem]
+	...
+	tabl[colOgr]_1 tab[colOgr]_2 .. tabl[colOgr]_[colPrem]
+	taskTypeIndex
+	bazisOptionButtonIndex
+	solverTypeIndex
+	*/
 
-	public (string, string)[] func = new (string, string)[17];
-	public (string, string)[][] drobsTabl = new (string, string)[16][];
+	public void SaveFile(String filePath) {
+		try {
+			using (StreamWriter file = new StreamWriter(filePath, false, System.Text.Encoding.UTF8)) {
+				file.Write(inputTables.colOgr);
+				file.Write(" ");
+				file.WriteLine(inputTables.colPerm);
 
-	public TaskSaveContaner() { }
+				for (int j = 0; j < inputTables.colPerm - 1; j++) {
+					file.Write(inputTables.func[j]);
+					file.Write(" ");
+				}
+				file.WriteLine();
 
-	public TaskSaveContaner(InputTables inputTables) {
-		colOgr = inputTables.colOgr;
-		colPerm = inputTables.colPerm;
-		//FFF = 5678;
-		taskType = 99;
 
-		for (int j = 0; j < 17; j++) {
-			func[j] = (inputTables.func[j].Top, inputTables.func[j].Down);
-		}
+				for (int i = 0; i < inputTables.colOgr; i++) {
+					for (int j = 0; j < inputTables.colPerm - 1; j++) {
+						file.Write(inputTables.drobsTabl[i, j]);
+						file.Write(" ");
+					}
+					file.WriteLine(inputTables.drobsTabl[i, 16]);
+				}
 
-		for (int i = 0; i < 16; i++) {
-			drobsTabl[i] = new (string, string)[17];
-			for (int j = 0; j < 17; j++) {
-				drobsTabl[i][j] = (inputTables.drobsTabl[i, j].Top, inputTables.drobsTabl[i, j].Down);
+				file.WriteLine(taskType.Selected);
+				file.WriteLine(bazisOptionButton.Selected);
+				file.WriteLine(solverType.Selected);
 			}
 		}
-
+		catch {
+			OS.Alert("не удалось записать в файл.");
+		}
 	}
 
+	public void LoadFile(String filePath) {
+		string file_str;
+		try {
+			StreamReader file = new StreamReader(filePath, System.Text.Encoding.UTF8);
+			file_str = file.ReadToEnd();
+			file.Close();
+		}
+		catch {
+			OS.Alert("не удалось загрузить файл.");
+			return;
+		}
+
+		//на словва по любому пробельному символу
+		string[] words = file_str.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+		int words_ind = 2;
+		try {
+			int colOgr = words[0].ToInt();
+			int colPerm = words[1].ToInt();
+
+
+			for (int j = 0; j < colPerm - 1; j++) {
+				inputTables.func[j].SetDrobUi( words[words_ind++]);
+			}
+
+			for(int i = 0; i < colOgr; i++){
+				for(int j =0; j < colPerm - 1; j++){
+					inputTables.drobsTabl[i, j].SetDrobUi(words[words_ind++]);
+				}
+				inputTables.drobsTabl[i, 16].SetDrobUi(words[words_ind++]);
+			}
+			
+			taskType.Selected = words[words_ind++].ToInt();
+			bazisOptionButton.Selected = words[words_ind++].ToInt();
+			solverType.Selected = words[words_ind++].ToInt();
+
+			countOgrLineEdit.Value  = colOgr;
+			countPermLineEdit.Value = colPerm - 1;
+		}
+		catch {
+			OS.Alert("структура файла не коректна");
+			return;
+		}
+	}
 }

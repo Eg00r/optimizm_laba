@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c1eix1ueaekon" path="res://InputTables.cs" id="2_2c62f"]
 [ext_resource type="Script" uid="uid://c7qxqidbp1lqs" path="res://MenuBarFile.cs" id="3_8mm7a"]
 [ext_resource type="Script" uid="uid://ddgl0xmh88np3" path="res://TaskType.cs" id="3_gyfs4"]
+[ext_resource type="Script" uid="uid://bikt50roxnpk1" path="res://SpravksMenuBar.cs" id="3_nfk4m"]
 [ext_resource type="Script" uid="uid://bbv4cfeqy78ep" path="res://ViewModeButton.cs" id="4_d5x1h"]
 [ext_resource type="Script" uid="uid://b0dwkt2vvsfbd" path="res://AnswerTabel.cs" id="6_hq1ik"]
 
@@ -65,11 +66,32 @@ use_native_dialog = true
 
 [node name="Справка" type="PopupMenu" parent="Panel/VBoxContainer/MenuBar" unique_id=465715581]
 oversampling_override = 1.0
+size = Vector2i(298, 100)
 item_count = 2
 item_0/text = "О программе"
 item_0/id = 0
 item_1/text = "Контекстно-зависимая помощь"
 item_1/id = 1
+script = ExtResource("3_nfk4m")
+
+[node name="AboutProg" type="AcceptDialog" parent="Panel/VBoxContainer/MenuBar/Справка" unique_id=1718270833]
+oversampling_override = 1.0
+title = "Опрграмме"
+position = Vector2i(0, 36)
+size = Vector2i(355, 190)
+
+[node name="HBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/MenuBar/Справка/AboutProg" unique_id=1128409321]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 347.0
+offset_bottom = 141.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel/VBoxContainer/MenuBar/Справка/AboutProg/HBoxContainer" unique_id=1398377950]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Это лабороторная работа по курсу Методы оптимизации. 
+Решения задач линейного программирования симплекс и графическим методом."
+fit_content = true
 
 [node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer" unique_id=2014424571]
 layout_mode = 2
@@ -122,6 +144,7 @@ layout_mode = 2
 text = "Тип задчи"
 
 [node name="TaskType" type="OptionButton" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer" unique_id=1048576122]
+unique_name_in_owner = true
 layout_mode = 2
 selected = 1
 item_count = 2
@@ -180,7 +203,8 @@ layout_mode = 2
 layout_mode = 2
 text = "Базис"
 
-[node name="OptionButton" type="OptionButton" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer5/VBoxContainer" unique_id=1367882975]
+[node name="BazisOptionButton" type="OptionButton" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer5/VBoxContainer" unique_id=1367882975]
+unique_name_in_owner = true
 layout_mode = 2
 selected = 1
 item_count = 2
@@ -210,6 +234,27 @@ popup/item_0/id = 0
 popup/item_1/text = "Таблица"
 popup/item_1/id = 1
 script = ExtResource("4_d5x1h")
+
+[node name="PanelContainer6" type="PanelContainer" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer" unique_id=675448330]
+layout_mode = 2
+accessibility_region = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer6" unique_id=160854176]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer6/VBoxContainer" unique_id=869117982]
+layout_mode = 2
+text = "Решние"
+
+[node name="SolverType" type="OptionButton" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer6/VBoxContainer" unique_id=1210911826]
+unique_name_in_owner = true
+layout_mode = 2
+selected = 1
+item_count = 2
+popup/item_0/text = "Ручками"
+popup/item_0/id = 0
+popup/item_1/text = "Автомат"
+popup/item_1/id = 1
 
 [node name="Button" type="Button" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer" unique_id=988587780]
 layout_mode = 2
@@ -269,7 +314,7 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="Button" type="Button" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=264162587]
+[node name="BackButton" type="Button" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=264162587]
 layout_mode = 2
 text = "<-Туда"
 
@@ -277,14 +322,15 @@ text = "<-Туда"
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="OptionButton" type="OptionButton" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=313683356]
+[node name="TabelsListButton" type="OptionButton" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=313683356]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="пробел2" type="Control" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=1560371522]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Button2" type="Button" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=1798097480]
+[node name="ForwordButton" type="Button" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=1798097480]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Сюда->"
@@ -299,10 +345,16 @@ size_flags_vertical = 3
 
 [node name="AnswerTabel" type="VBoxContainer" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer" unique_id=1600164005]
 layout_mode = 2
+size_flags_horizontal = 3
 script = ExtResource("6_hq1ik")
 
-[node name="Status" type="Label" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" unique_id=1463848606]
+[node name="Status" type="RichTextLabel" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" unique_id=1733095303]
 layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "
+"
+fit_content = true
 horizontal_alignment = 1
 
 [node name="AnswerGrid" type="GridContainer" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" unique_id=1331221131]
@@ -312,8 +364,12 @@ columns = 17
 
 [connection signal="index_pressed" from="Panel/VBoxContainer/MenuBar/Файл" to="Panel/VBoxContainer/MenuBar/Файл" method="FileMenuSelected"]
 [connection signal="file_selected" from="Panel/VBoxContainer/MenuBar/Файл/FileDialog" to="Panel/VBoxContainer/MenuBar/Файл" method="FileSelected"]
+[connection signal="index_pressed" from="Panel/VBoxContainer/MenuBar/Справка" to="Panel/VBoxContainer/MenuBar/Справка" method="IndexPressed"]
 [connection signal="item_selected" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/TaskType" to="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/TaskType" method="TaskTypeSelected"]
 [connection signal="value_changed" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/CountPermLineEdit" to="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/InputTables" method="CountPermValueChanged"]
 [connection signal="value_changed" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer2/VBoxContainer/CountOgrLineEdit" to="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/InputTables" method="CountOgrValueChanged"]
 [connection signal="item_selected" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/ViewMode/VBoxContainer/ViewModeButton" to="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/ViewMode/VBoxContainer/ViewModeButton" method="ViewSelected"]
 [connection signal="pressed" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/Button" to="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" method="Start"]
+[connection signal="pressed" from="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer/BackButton" to="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" method="BackOrForwordButtonPressed" binds= [-1]]
+[connection signal="item_selected" from="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer/TabelsListButton" to="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" method="TabelsListButtonItemSelected"]
+[connection signal="pressed" from="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer/ForwordButton" to="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" method="BackOrForwordButtonPressed" binds= [1]]

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using Godot;
 
 
 class SimpTabel {
@@ -160,17 +161,36 @@ class SimpTabel {
         return ret.ToArray();
     }
 
+    //True когда одно из рёбер видёт в минус бесконечность 
+    public static bool haveBadPi(SimpTabel tabl){        
+        for(uint j = 0; j < tabl.colPerm; j++){
+			if(tabl.GetPi(j) < 0){
+				for(uint i = 0; i < tabl.colOgr; i++){
+                    if(tabl[i,j] > 0){
+                        goto __FINE;
+                    }
+                }
+
+                return true;
+
+                __FINE: continue;
+			}
+		}
+
+        return false;
+    }
+
     public static SimpTabel VspomogToOsnov(SimpTabel tbl) {
         SimpTabel ret = new SimpTabel(tbl);
 
-        for(uint j = 0; j < ret.freePerm.Length; j++){
-            Drob coaf = ret.func [ ret.freePerm[j] ];
+        for(uint j = 0; j < ret.freePerm.Length - 1; j++){
+            Drob coaf = ret.func [ ret.freePerm[j] - 1];
             ret.SetPi(j, coaf);
         }
 
         for(uint j = 0; j < ret.colPerm; j++){
             for(uint i = 0 ; i < ret.colOgr-1; i++){
-                Drob coaf = - ret.func [ ret.bazPerm[i] ];
+                Drob coaf = - ret.func [ ret.bazPerm[i] - 1];
                 ret.AddPi(j, 
                     ret[i, j] * coaf
                 );
@@ -188,6 +208,7 @@ class SimpTabel {
             }
         }
         if (colToDell == 0) {
+            newTbl = tbl;
             return null;
         }
 

@@ -116,6 +116,24 @@ public partial class DrobUi : HBoxContainer {
 		}
 	}
 
+
+	public void SetDrobUi(string str){
+		string[] topDown =  str.Split('/');
+		if(topDown.Length != 2)
+			throw new ArgumentException("должно быть top/down");
+		
+		if(topDown[1] == ""){
+			Top = topDown[0];
+			Down="";
+			State = StateEnum.Normal;
+		}else{
+			Top = topDown[0];
+			Down=topDown[1];
+			State = StateEnum.Drob;
+		}
+		
+	}
+
 	public Drob toDrob() {
 		Drob drob;
 		if (_currentState == StateEnum.Drob)
@@ -127,6 +145,10 @@ public partial class DrobUi : HBoxContainer {
 
 		return drob;
 	}
+
+    public override string ToString() {
+        return Top + "/" + Down;
+    }
 
 	public void ChendgeView(long viewInd) {
 		TableView = Convert.ToBoolean(viewInd);
@@ -217,3 +239,5 @@ public partial class DrobUi : HBoxContainer {
 		}
 	}
 }
+
+
