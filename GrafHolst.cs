@@ -43,7 +43,7 @@ public partial class GrafHolst : Node2D
 	public void AddLine(((Drob x, Drob y) f, (Drob x, Drob y) s ) l, Color color){
 		Line2D line = new Line2D();
 		line.DefaultColor = color;
-		
+		line.Width = 2;
 		line.Points = new Vector2[] { new Vector2(l.f.x.toFloat(), -l.f.y.toFloat()), new Vector2(l.s.x.toFloat(), -l.s.y.toFloat()) };
 
 		lines.AddChild(line);
@@ -68,7 +68,7 @@ public partial class GrafHolst : Node2D
 			}
 
 			for(int i = 0; i< lines.GetChildCount(); i++){
-				lines.GetChild<Line2D>(i).Width = 5/zoom;
+				lines.GetChild<Line2D>(i).Width = 2/zoom;
 			}
 		}
 		else{
@@ -79,7 +79,7 @@ public partial class GrafHolst : Node2D
 			}
 
 			for(int i = 0; i< lines.GetChildCount(); i++){
-				lines.GetChild<Line2D>(i).Width = -5*zoom;
+				lines.GetChild<Line2D>(i).Width = -2*zoom;
 			}
 		}
 

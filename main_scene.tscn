@@ -107,10 +107,9 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-current_tab = 2
+current_tab = 0
 
 [node name="Условия" type="Control" parent="Panel/VBoxContainer/TabCon" unique_id=568991286]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -309,6 +308,14 @@ layout_mode = 2
 layout_mode = 2
 text = "Базис:"
 
+[node name="CGrafCoaf" type="VBoxContainer" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/InputTables/ScrollContainer/VBoxContainer" unique_id=1109239121]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/InputTables/ScrollContainer/VBoxContainer/CGrafCoaf" unique_id=340550798]
+layout_mode = 2
+text = "Коафиценты С при  Ci * xi  <= 0:"
+
 [node name="Симплекс" type="Control" parent="Panel/VBoxContainer/TabCon" unique_id=1976805932]
 visible = false
 layout_mode = 2
@@ -378,6 +385,7 @@ size_flags_vertical = 3
 columns = 17
 
 [node name="Граф" type="Control" parent="Panel/VBoxContainer/TabCon" unique_id=444685606]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
@@ -443,7 +451,7 @@ stretch = true
 disable_3d = true
 handle_input_locally = false
 size = Vector2i(1068, 586)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="GrafHolst" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/GrafhCont/SubViewportContainer/SubViewport" unique_id=1655793266 instance=ExtResource("8_66tet")]
 

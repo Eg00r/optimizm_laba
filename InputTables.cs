@@ -7,6 +7,7 @@ namespace MainNameSpace {
 	public partial class InputTables : Control {
 		VBoxContainer funcUi;
 		VBoxContainer bazisUi;
+		VBoxContainer cGrafCoaf;
 
 		VBoxContainer tabl;
 		public uint colPerm = 17;
@@ -21,11 +22,16 @@ namespace MainNameSpace {
 
 		public DrobUi[] bazis = new DrobUi[16];
 
-		// Called when the node enters the scene tree for the first time.
+		public DrobUi[] c_graf_coaf = new DrobUi[15];
+
+		//CGrafCoaf
+
+
 		public override void _Ready() {
 			tabl = GetNodeOrNull<VBoxContainer>("%Tabl");
 			funcUi = GetNodeOrNull<VBoxContainer>("%Function");
 			bazisUi = GetNodeOrNull<VBoxContainer>("%BazisInput");
+			cGrafCoaf = GetNode<VBoxContainer>("%CGrafCoaf");
 
 			if (tabl == null || funcUi == null) {
 				OS.Alert("ПрАизоЩла критичская оЩибка аАаАа!!!!\n Ctical eroor was hapend! aaaa!!!!");
@@ -71,6 +77,17 @@ namespace MainNameSpace {
 			}
 			bazisUi.AddChild(bazisLine);
 
+			HBoxContainer cGrafCoafLine = new HBoxContainer();
+			for (int j = 0; j < 15; j++) {
+				DrobUi newDrob = drob_scene.Instantiate<DrobUi>();
+				c_graf_coaf[j] = newDrob;
+				newDrob.X_J = j;
+				newDrob.X_I = -1;
+				//newDrob.XLabelViseble = true;
+				cGrafCoafLine.AddChild(newDrob);
+			}
+			cGrafCoaf.AddChild(cGrafCoafLine);
+			
 			for (int i = 0; i < 16; i++) {
 				HBoxContainer line = new HBoxContainer();
 				linesOfXs[i] = line;
@@ -138,6 +155,14 @@ namespace MainNameSpace {
 
 			for (int j = (int)newColPerm; j < 16; j++) {
 				bazis[j].Visible = false;
+			}
+
+			for (int j = 0; j < (int)newColPerm; j++) {
+				c_graf_coaf[j].Visible = true;
+			}
+
+			for (int j = (int)newColPerm; j < 15; j++) {
+				c_graf_coaf[j].Visible = false;
 			}
 
 			colPerm = (uint)newColPerm + 1;

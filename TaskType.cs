@@ -3,12 +3,14 @@ using Godot;
 
 public partial class TaskType : OptionButton {
 	//SpinBox CountOgrLineEdit = null;
-	SpinBox CountPermLineEdit = null;
+	VBoxContainer BazisInput;
+	
+
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready() {
 		//CountOgrLineEdit = GetNode<SpinBox>("%CountOgrLineEdit");
-		CountPermLineEdit = GetNode<SpinBox>("%CountPermLineEdit");
+		BazisInput = GetTree().CurrentScene.GetNode<VBoxContainer>("%BazisInput");
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -16,13 +18,13 @@ public partial class TaskType : OptionButton {
 	}
 
 	public void TaskTypeSelected(int ind) {
-	/*
-		if (ind == 0) {
-			CountPermLineEdit.MaxValue = 2;
+	
+		if (ind == 0) { //grap
+			BazisInput.Visible = false;
+		} 
+		else {  //simpl
+			BazisInput.Visible = true;
 		}
-		else {
-			CountPermLineEdit.MaxValue = 16;
-		}
-		*/
+		
 	}
 }
