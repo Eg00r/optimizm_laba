@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://crq3ntfarxfvd"]
+
+[ext_resource type="Script" uid="uid://vn4200j4qe53" path="res://GrafHolst.cs" id="1_y7dg2"]
+
+[node name="GrafHolst" type="Node2D" unique_id=1655793266]
+script = ExtResource("1_y7dg2")
+
+[node name="Polygon" type="Polygon2D" parent="." unique_id=363916295]
+polygon = PackedVector2Array(-299, 21, -209, 75, -22, 141, 121, 116, 145, 14, 94, -123, 9, -81, -32, -21, -114, -62, -182, -35)
+uv = PackedVector2Array(-169, -4, -209, 75, -127, 115, 121, 116, 145, 14, 19, -6, -12, 61, -80, -65, -158, -30, -255, -27)
+
+[node name="Camera" type="Camera2D" parent="." unique_id=2028838871]
+
+[node name="Lines" type="Node" parent="." unique_id=539005809]
+
+[node name="Points" type="Node2D" parent="." unique_id=666489457]

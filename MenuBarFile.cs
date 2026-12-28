@@ -79,6 +79,7 @@ public partial class MenuBarFile : PopupMenu {
 	taskTypeIndex
 	bazisOptionButtonIndex
 	solverTypeIndex
+	bazis1 bazis2 bazis3 ... bazis[colPerm-1]
 	*/
 
 	public void SaveFile(String filePath) {
@@ -106,6 +107,11 @@ public partial class MenuBarFile : PopupMenu {
 				file.WriteLine(taskType.Selected);
 				file.WriteLine(bazisOptionButton.Selected);
 				file.WriteLine(solverType.Selected);
+
+				for(int i = 0; i < inputTables.colPerm -1; i++){
+					file.Write(inputTables.bazis[i]);
+					file.Write(" ");
+				}
 			}
 		}
 		catch {
@@ -145,11 +151,23 @@ public partial class MenuBarFile : PopupMenu {
 			}
 			
 			taskType.Selected = words[words_ind++].ToInt();
+			taskType.EmitSignal(OptionButton.SignalName.ItemSelected, taskType.Selected);
+
 			bazisOptionButton.Selected = words[words_ind++].ToInt();
+			bazisOptionButton.EmitSignal(OptionButton.SignalName.ItemSelected, bazisOptionButton.Selected);
+			
 			solverType.Selected = words[words_ind++].ToInt();
+			solverType.EmitSignal(OptionButton.SignalName.ItemSelected, solverType.Selected);
+
 
 			countOgrLineEdit.Value  = colOgr;
 			countPermLineEdit.Value = colPerm - 1;
+
+
+			for(int i = 0; i < colPerm - 1; i++){
+				inputTables.bazis[i].SetDrobUi(words[words_ind++]);
+			}
+
 		}
 		catch {
 			OS.Alert("структура файла не коректна");

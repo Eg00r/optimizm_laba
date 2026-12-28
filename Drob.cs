@@ -228,6 +228,13 @@ public class Drob {
         return top + "/" + down;
     }
 
+    public float toFloat(){
+        double top = (double)this.Top;
+        double down = (double)this.down;
+
+        return  (float)( top / down );
+    }
+
     public static BigInteger Gcd(BigInteger a, BigInteger b) {
         a = BigInteger.Abs(a);
         b = BigInteger.Abs(b);

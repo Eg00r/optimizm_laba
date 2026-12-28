@@ -6,7 +6,11 @@
 [ext_resource type="Script" uid="uid://ddgl0xmh88np3" path="res://TaskType.cs" id="3_gyfs4"]
 [ext_resource type="Script" uid="uid://bikt50roxnpk1" path="res://SpravksMenuBar.cs" id="3_nfk4m"]
 [ext_resource type="Script" uid="uid://bbv4cfeqy78ep" path="res://ViewModeButton.cs" id="4_d5x1h"]
+[ext_resource type="Script" uid="uid://c8vq3stpdlav8" path="res://StartButton.cs" id="6_7ycvg"]
 [ext_resource type="Script" uid="uid://b0dwkt2vvsfbd" path="res://AnswerTabel.cs" id="6_hq1ik"]
+[ext_resource type="PackedScene" uid="uid://crq3ntfarxfvd" path="res://GrafHolst.tscn" id="8_66tet"]
+[ext_resource type="Script" uid="uid://cupr5ookkp00f" path="res://GrafAnwser.cs" id="9_wr18j"]
+[ext_resource type="Script" uid="uid://c24k516ghp5sq" path="res://ZoomSliderMaxZoomChenger.cs" id="10_qwutr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5fh0q"]
 bg_color = Color(0.9490196, 0.6156863, 0.33333334, 1)
@@ -103,9 +107,10 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-current_tab = 0
+current_tab = 2
 
 [node name="Условия" type="Control" parent="Panel/VBoxContainer/TabCon" unique_id=568991286]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -259,6 +264,7 @@ popup/item_1/id = 1
 [node name="Button" type="Button" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer" unique_id=988587780]
 layout_mode = 2
 text = "Решить"
+script = ExtResource("6_7ycvg")
 
 [node name="InputTables" type="PanelContainer" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer" unique_id=2034185859]
 unique_name_in_owner = true
@@ -295,12 +301,20 @@ fit_content = true
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Иск Баз Симплекс" type="Control" parent="Panel/VBoxContainer/TabCon" unique_id=1976805932]
+[node name="BazisInput" type="VBoxContainer" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/InputTables/ScrollContainer/VBoxContainer" unique_id=1225155125]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/InputTables/ScrollContainer/VBoxContainer/BazisInput" unique_id=965596744]
+layout_mode = 2
+text = "Базис:"
+
+[node name="Симплекс" type="Control" parent="Panel/VBoxContainer/TabCon" unique_id=1976805932]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс" unique_id=742337044]
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/TabCon/Симплекс" unique_id=742337044]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -310,45 +324,46 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer" unique_id=810305407]
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer" unique_id=810305407]
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="BackButton" type="Button" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=264162587]
+[node name="BackButton" type="Button" parent="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/HBoxContainer" unique_id=264162587]
 layout_mode = 2
 text = "<-Туда"
 
-[node name="пробел" type="Control" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=374777941]
+[node name="пробел" type="Control" parent="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/HBoxContainer" unique_id=374777941]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="TabelsListButton" type="OptionButton" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=313683356]
+[node name="TabelsListButton" type="OptionButton" parent="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/HBoxContainer" unique_id=313683356]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="пробел2" type="Control" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=1560371522]
+[node name="пробел2" type="Control" parent="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/HBoxContainer" unique_id=1560371522]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="ForwordButton" type="Button" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer" unique_id=1798097480]
+[node name="ForwordButton" type="Button" parent="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/HBoxContainer" unique_id=1798097480]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "Сюда->"
 
-[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer" unique_id=40372561]
+[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer" unique_id=40372561]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer" unique_id=1885615460]
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/PanelContainer" unique_id=1885615460]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="AnswerTabel" type="VBoxContainer" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer" unique_id=1600164005]
+[node name="AnswerTabel" type="VBoxContainer" parent="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/PanelContainer/ScrollContainer" unique_id=1600164005]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 script = ExtResource("6_hq1ik")
 
-[node name="Status" type="RichTextLabel" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" unique_id=1733095303]
+[node name="Status" type="RichTextLabel" parent="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" unique_id=1733095303]
 layout_mode = 2
 size_flags_vertical = 3
 bbcode_enabled = true
@@ -357,10 +372,80 @@ text = "
 fit_content = true
 horizontal_alignment = 1
 
-[node name="AnswerGrid" type="GridContainer" parent="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" unique_id=1331221131]
+[node name="AnswerGrid" type="GridContainer" parent="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" unique_id=1331221131]
 layout_mode = 2
 size_flags_vertical = 3
 columns = 17
+
+[node name="Граф" type="Control" parent="Panel/VBoxContainer/TabCon" unique_id=444685606]
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="GrafAnswer" type="HSplitContainer" parent="Panel/VBoxContainer/TabCon/Граф" unique_id=987688336]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("9_wr18j")
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer" unique_id=144244744]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer" unique_id=785450117]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer/VBoxContainer" unique_id=450281559]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer/VBoxContainer/PanelContainer" unique_id=1626603445]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=133718886]
+layout_mode = 2
+text = "Зуум"
+
+[node name="HSlider" type="HSlider" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=865177449]
+layout_mode = 2
+min_value = -300.0
+max_value = 300.0
+script = ExtResource("10_qwutr")
+
+[node name="SpinBox" type="SpinBox" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=59241844]
+layout_mode = 2
+max_value = 2048.0
+value = 300.0
+
+[node name="PanelContainer2" type="PanelContainer" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer/VBoxContainer" unique_id=1100554630]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer/VBoxContainer/PanelContainer2" unique_id=176076227]
+layout_mode = 2
+
+[node name="AnswerText" type="RichTextLabel" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer/VBoxContainer/PanelContainer2/VBoxContainer" unique_id=1319785136]
+layout_mode = 2
+bbcode_enabled = true
+text = "Ответ:
+[i][char=2131] [char=20F0] ([char=1D4CD]) =[/i]
+[i][char=1D4B3][char=20F0] =[/i]"
+fit_content = true
+
+[node name="GrafhCont" type="PanelContainer" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer" unique_id=696326037]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/GrafhCont" unique_id=1620904730]
+layout_mode = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/GrafhCont/SubViewportContainer" unique_id=1910163871]
+disable_3d = true
+handle_input_locally = false
+size = Vector2i(1068, 586)
+render_target_update_mode = 4
+
+[node name="GrafHolst" parent="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/GrafhCont/SubViewportContainer/SubViewport" unique_id=1655793266 instance=ExtResource("8_66tet")]
 
 [connection signal="index_pressed" from="Panel/VBoxContainer/MenuBar/Файл" to="Panel/VBoxContainer/MenuBar/Файл" method="FileMenuSelected"]
 [connection signal="file_selected" from="Panel/VBoxContainer/MenuBar/Файл/FileDialog" to="Panel/VBoxContainer/MenuBar/Файл" method="FileSelected"]
@@ -368,8 +453,11 @@ columns = 17
 [connection signal="item_selected" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/TaskType" to="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer4/VBoxContainer/TaskType" method="TaskTypeSelected"]
 [connection signal="value_changed" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer/VBoxContainer/CountPermLineEdit" to="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/InputTables" method="CountPermValueChanged"]
 [connection signal="value_changed" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer2/VBoxContainer/CountOgrLineEdit" to="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/InputTables" method="CountOgrValueChanged"]
+[connection signal="item_selected" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/PanelContainer5/VBoxContainer/BazisOptionButton" to="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/InputTables" method="BazisOptionButtonItemSelected"]
 [connection signal="item_selected" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/ViewMode/VBoxContainer/ViewModeButton" to="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/ViewMode/VBoxContainer/ViewModeButton" method="ViewSelected"]
-[connection signal="pressed" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/Button" to="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" method="Start"]
-[connection signal="pressed" from="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer/BackButton" to="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" method="BackOrForwordButtonPressed" binds= [-1]]
-[connection signal="item_selected" from="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer/TabelsListButton" to="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" method="TabelsListButtonItemSelected"]
-[connection signal="pressed" from="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/HBoxContainer/ForwordButton" to="Panel/VBoxContainer/TabCon/Иск Баз Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" method="BackOrForwordButtonPressed" binds= [1]]
+[connection signal="pressed" from="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/Button" to="Panel/VBoxContainer/TabCon/Условия/HSplitContainer/ScrollContainer/VBoxContainer/Button" method="Start"]
+[connection signal="pressed" from="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/HBoxContainer/BackButton" to="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" method="BackOrForwordButtonPressed" binds= [-1]]
+[connection signal="item_selected" from="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/HBoxContainer/TabelsListButton" to="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" method="TabelsListButtonItemSelected"]
+[connection signal="pressed" from="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/HBoxContainer/ForwordButton" to="Panel/VBoxContainer/TabCon/Симплекс/VBoxContainer/PanelContainer/ScrollContainer/AnswerTabel" method="BackOrForwordButtonPressed" binds= [1]]
+[connection signal="value_changed" from="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer/VBoxContainer/PanelContainer/VBoxContainer/HSlider" to="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/GrafhCont/SubViewportContainer/SubViewport/GrafHolst" method="ZoomValueChanged"]
+[connection signal="value_changed" from="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer/VBoxContainer/PanelContainer/VBoxContainer/SpinBox" to="Panel/VBoxContainer/TabCon/Граф/GrafAnswer/PanelContainer/VBoxContainer/PanelContainer/VBoxContainer/HSlider" method="ZoomMaxMinValueCheged"]

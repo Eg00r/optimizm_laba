@@ -16,11 +16,13 @@ public partial class TaskType : OptionButton {
 	}
 
 	public void TaskTypeSelected(int ind) {
+	/*
 		if (ind == 0) {
 			CountPermLineEdit.MaxValue = 2;
 		}
 		else {
 			CountPermLineEdit.MaxValue = 16;
 		}
+		*/
 	}
 }

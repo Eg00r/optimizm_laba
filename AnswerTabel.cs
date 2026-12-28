@@ -32,6 +32,7 @@ public partial class AnswerTabel : VBoxContainer {
 	GridContainer anserGrid;
 
 	OptionButton solverType;
+	OptionButton bazisOptionButton;
 
 	enum SolveState {
 		Vspomog,
@@ -77,6 +78,7 @@ public partial class AnswerTabel : VBoxContainer {
 
 		tabelsListButton = GetTree().CurrentScene.GetNode<OptionButton>("%TabelsListButton");
 		solverType = GetTree().CurrentScene.GetNode<OptionButton>("%SolverType");
+		bazisOptionButton = GetTree().CurrentScene.GetNode<OptionButton>("%BazisOptionButton");
 
 		anserGrid = GetNode<GridContainer>("AnswerGrid");
 		anserGrid.Columns = 18;
@@ -215,6 +217,11 @@ public partial class AnswerTabel : VBoxContainer {
 	}
 
 	public void Start() {
+		if(inputTables.colOgr > inputTables.colPerm - 1){
+			OS.Alert("Система выроженная");
+			return;
+		}
+
 		tabels = new List<SimpTabel>();
 		solveStates = new List<SolveState>();
 		status_texts = new List<string>();
@@ -225,7 +232,47 @@ public partial class AnswerTabel : VBoxContainer {
 
 		currentTabl = 0;
 		currentSimpTabel = null;
-		//solveState = SolveState.Vspomog;
+
+
+		SimpTabel tabel;
+		switch(bazisOptionButton.Selected){
+			case 0: // искуственный
+				tabel = StartVspomog();
+				break;
+			case 1: //заданный
+				tabel = StartOsnove();
+				break;
+			default:
+				OS.Alert("не возможный пункт выбран");
+				return;
+		}
+
+		if(tabel == null){
+			return;
+		}
+
+		tabels.Add(tabel);
+		currentSimpTabel = tabel;
+		TableShow(tabel);
+
+		// Auto solver
+		if(solverType.Selected == 1){
+			bool go = true;
+			while(go){
+				go = false;
+				foreach(DrobTable d in drobTablesUI){
+					if(d.IsOpor){
+						CellSelected(d.i, d.j);
+						go = true;
+					}
+				}
+			}
+		}
+
+
+	}
+
+	private SimpTabel StartVspomog(){
 		solveStates.Add(SolveState.Vspomog);
 
 		status.Text = "Статус: решение вспомогательной задачи. Шаг 0";
@@ -251,26 +298,55 @@ public partial class AnswerTabel : VBoxContainer {
 		}
 		catch (ArgumentException) {
 			OS.Alert("Не правельный ввод!!");
-			return;
+			return null;
 		}
+		
 		SimpTabel.InitVspomogLastLine(vspomog);
 
-		tabels.Add(vspomog);
-		currentSimpTabel = vspomog;
-		TableShow(vspomog);
+		return vspomog;
+	}
 
-		if(solverType.Selected == 1){
-			bool go = true;
-			while(go){
-				go = false;
-				foreach(DrobTable d in drobTablesUI){
-					if(d.IsOpor){
-						CellSelected(d.i, d.j);
-						go = true;
-					}
+	private SimpTabel StartOsnove(){
+		solveStates.Add(SolveState.Osnov);
+
+		status.Text = "Статус: решение основной задачи. Шаг 0";
+		status_texts.Add("Статус: решение основной задачи. Шаг 0");
+
+		Drob[,] mat = new Drob[inputTables.colOgr, inputTables.colPerm];
+		Drob[] func = new Drob[inputTables.colPerm];
+		List<uint> bazis = new List<uint>();
+		SimpTabel osnov;
+
+		try {
+			for (int i = 0; i < inputTables.colOgr; i++) {
+				for (int j = 0; j < inputTables.colPerm - 1; j++) {
+					mat[i, j] = inputTables.drobsTabl[i, j].toDrob();
 				}
 			}
+
+			for (int i = 0; i < inputTables.colOgr; i++) {
+				mat[i, inputTables.colPerm - 1] = inputTables.drobsTabl[i, 16].toDrob();
+			}
+
+			for (int i = 0; i < inputTables.colPerm; i++) {
+				func[i] = inputTables.func[i].toDrob();
+			}
+			func[func.Length - 1] = 0;
+
+			for (uint i = 0; i < inputTables.colPerm-1; i++) {
+				if(inputTables.bazis[i].toDrob() != 0){
+					bazis.Add(i);
+				}
+			}
+
+			osnov = new SimpTabel(mat, bazis.ToArray(), func);
 		}
+		catch (ArgumentException) {
+			OS.Alert("Не правельный ввод!!");
+			return null;
+		}
+
+		return osnov;
 	}
 
 	//True если нет опрных
@@ -545,7 +621,7 @@ public partial class AnswerTabel : VBoxContainer {
 				xx_ans += ",   ";
 		}
 
-		string anser = @$"Ответ:
+		string anser = @$"Ответ min:
 [i][char=2131] [char=20F0] ([char=1D4CD]) =[/i] {-simp.GetPi( simp.colPerm - 1 )};
 [i][char=1D4B3][char=20F0] =[/i] ({xx_ans});
 ";

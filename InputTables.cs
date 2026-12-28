@@ -6,6 +6,7 @@ namespace MainNameSpace {
 	//Table Input
 	public partial class InputTables : Control {
 		VBoxContainer funcUi;
+		VBoxContainer bazisUi;
 
 		VBoxContainer tabl;
 		public uint colPerm = 17;
@@ -18,12 +19,13 @@ namespace MainNameSpace {
 		RichTextLabel[] funchXLine = new RichTextLabel[17];
 		public DrobUi[] func = new DrobUi[17];
 
-
+		public DrobUi[] bazis = new DrobUi[16];
 
 		// Called when the node enters the scene tree for the first time.
 		public override void _Ready() {
 			tabl = GetNodeOrNull<VBoxContainer>("%Tabl");
 			funcUi = GetNodeOrNull<VBoxContainer>("%Function");
+			bazisUi = GetNodeOrNull<VBoxContainer>("%BazisInput");
 
 			if (tabl == null || funcUi == null) {
 				OS.Alert("ПрАизоЩла критичская оЩибка аАаАа!!!!\n Ctical eroor was hapend! aaaa!!!!");
@@ -36,6 +38,7 @@ namespace MainNameSpace {
 			tabl.AddChild(GenXLine(xLine));
 
 			HBoxContainer generdFuncXLine = GenXLine(funchXLine);
+			funchXLine[16].Visible = false;
 
 			Label otstup = new Label();
 			otstup.CustomMinimumSize = new Vector2(70, 0);
@@ -55,6 +58,18 @@ namespace MainNameSpace {
 				funcLine.AddChild(newDrob);
 			}
 			funcUi.GetNode("FuncXLine").AddChild(funcLine);
+			func[16].Visible = false;
+
+			HBoxContainer bazisLine = new HBoxContainer();
+			for (int j = 0; j < 16; j++) {
+				DrobUi newDrob = drob_scene.Instantiate<DrobUi>();
+				bazis[j] = newDrob;
+				newDrob.X_J = j;
+				newDrob.X_I = -1;
+				//newDrob.XLabelViseble = true;
+				bazisLine.AddChild(newDrob);
+			}
+			bazisUi.AddChild(bazisLine);
 
 			for (int i = 0; i < 16; i++) {
 				HBoxContainer line = new HBoxContainer();
@@ -71,9 +86,8 @@ namespace MainNameSpace {
 			}
 		}
 
-		// Called every frame. 'delta' is the elapsed time since the previous frame.
 		public override void _Process(double delta) {
-			//GD.Print("Hello from C# to Godot :)");
+			
 		}
 
 		public void CountOgrValueChanged(float newColOgr) {
@@ -118,6 +132,14 @@ namespace MainNameSpace {
 				funchXLine[j].Visible = false;
 			}
 
+			for (int j = 0; j < (int)newColPerm; j++) {
+				bazis[j].Visible = true;
+			}
+
+			for (int j = (int)newColPerm; j < 16; j++) {
+				bazis[j].Visible = false;
+			}
+
 			colPerm = (uint)newColPerm + 1;
 		}
 
@@ -151,6 +173,17 @@ namespace MainNameSpace {
 			xs_line.AddChild(b);
 
 			return xs_line;
+		}
+
+		private void BazisOptionButtonItemSelected(int ind){
+			switch(ind){
+				case 0:  //иск
+					bazisUi.Visible = false;
+					break;
+				case 1:  //заданный
+					bazisUi.Visible = true;
+					break;
+			}
 		}
 	}
 }
